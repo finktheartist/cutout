@@ -16,8 +16,30 @@ try{
   assert.deepEqual(errors,[])
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Overflow on '+page.url())
  }
+ // A missing CSS variable can leave all the right text in the DOM but
+ // render ink on ink. Inspect the actual foreground and paper of each tile.
+ const checkLettering=async()=>{
+  const tiles=await page.evaluate(()=>Array.from(document.querySelectorAll('article .stage > *')).flatMap(host=>
+   Array.from(host.shadowRoot?.querySelectorAll('.letters i:nth-child(5n+3)')||[],glyph=>{
+    const style=getComputedStyle(glyph)
+    return {tag:host.localName,letter:glyph.textContent,ink:style.color,paper:style.backgroundColor}
+   })))
+  const light=color=>color.match(/\d+/g).slice(0,3).reduce((sum,n,i)=>{
+   const x=n/255
+   return sum+[.2126,.7152,.0722][i]*(x<=.04045?x/12.92:((x+.055)/1.055)**2.4)
+  },0)
+  for(const tile of tiles){
+   const [a,b]=[light(tile.ink),light(tile.paper)].sort((x,y)=>x-y)
+   assert.ok((b+.05)/(a+.05)>=4.5,'Low contrast in '+JSON.stringify(tile))
+  }
+  if(await page.locator('cutout-save').count()){
+   const letters=tiles.filter(t=>t.tag==='cutout-save').map(t=>t.letter.toUpperCase()).join('')
+   assert.equal(letters,'VESCO','Expected the V in SAVE and the four reversed title letters')
+  }
+ }
  await page.goto(gallery.href)
  await check()
+ await checkLettering()
  const control=id=>page.locator('cutout-'+id)
  const value=async(id,expected)=>{
   await page.waitForFunction(([id,v])=>{
@@ -101,6 +123,10 @@ try{
   await button.tap()
   await value(id,true)
   await page.waitForTimeout(650)
+  if(id==='save'){
+   assert.equal(await control('save').locator('.tag').innerText(),'SAVED!')
+   await checkLettering()
+  }
   await button.press('Space')
   await value(id,false)
  }
@@ -128,6 +154,7 @@ try{
  await control('theme').locator('.cord').tap()
  await value('theme',true)
  await page.waitForSelector('body.night')
+ await checkLettering()
  assert.equal(await page.evaluate(()=>seen.size),12)
  await check()
  await page.emulateMedia({reducedMotion:'reduce'})
@@ -137,6 +164,7 @@ try{
   assert.equal(await page.locator('header').isVisible(),false)
   assert.ok(await control(s.id).evaluate(el=>el.shadowRoot.querySelector('button')!==null))
   await check()
+  await checkLettering()
  }
  console.log('12 demos and gallery passed')
 }finally{await browser.close()}

@@ -28,7 +28,7 @@ function turnPrint(frame,amount,vertical=false){
 const reduce=matchMedia('(prefers-reduced-motion:reduce)')
 const feel={duration:780,overlap:130,depth:1}
 const base=`
- :host{display:block;width:min(100%,400px);font:16px Cutout,Impact,sans-serif;color:#100e11;--ink:#100e11;--red:#ed0623;--w:#fffaf0;--yellow:#ffe32b;container-type:inline-size}
+ :host{display:block;width:min(100%,400px);font:16px Cutout,Impact,sans-serif;color:#100e11;--ink:#100e11;--red:#ed0623;--w:#fffaf0;--paper:var(--w);--yellow:#ffe32b;container-type:inline-size}
  :host([hidden]),[hidden]{display:none!important}
  *{box-sizing:border-box}button,input{color:inherit;font:inherit;border:0;margin:0;background:none;padding:0}
  button{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
