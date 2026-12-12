@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cutout starter · On air</title>
+<style>body{margin:0;min-height:100svh;display:grid;place-items:center;background:#faf6eb}</style>
+<cutout-air></cutout-air>
+<script src="core.js"></script>
+<script>
+customElements.define('cutout-air',class extends HTMLElement{
+ constructor(){
+  super()
+  this.value=false
+  const root=this.attachShadow({mode:'open'})
+  root.innerHTML=`<style>
+  button{position:relative;cursor:pointer;width:242px;height:90px;border:0;background:#100f12;color:#fffaf0;font:bold 32px/1 Arial;transform:rotate(-5deg);box-shadow:7px 6px #f00624}
+  span{display:inline-block;position:relative;margin-right:10px;color:#fffaf0}
+  button[aria-pressed=true]{color:#ffe030}
+  button[aria-pressed=true] span{color:#f00624}
+  button:focus-visible{outline:4px solid #100f12;outline-offset:10px}
+  </style><button aria-pressed="false" aria-label="Broadcast"><span>★</span><b>OFF AIR</b></button>`
+  const button=root.querySelector('button')
+  button.onclick=()=>{
+   const next=!this.value
+   button.setAttribute('aria-pressed',next)
+   button.querySelector('b').textContent=next?'ON AIR':'OFF AIR'
+   const star=button.querySelector('span')
+   star.getAnimations().forEach(a=>a.cancel())
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    star.animate([{transform:'scale(.6) rotate(-40deg)'},{transform:'scale(1.48) rotate(10deg)',offset:.38},{transform:'none'}],{duration:360})
+   Cutout.change(this,next)
+  }
+ }
+})
+</script></html>

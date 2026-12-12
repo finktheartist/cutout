@@ -207,12 +207,12 @@ class Mute extends Widget{
   super()
   if(this.printClone)return
   this.ui(`
-  button{display:flex;align-items:center;width:100%;text-align:left;gap:4cqw;padding:4cqw 3cqw 4cqw 0;border-block:3px solid}
+  button{display:flex;align-items:center;width:100%;text-align:left;gap:4cqw;padding:4cqw 3cqw 4cqw 0;border-block:3px solid var(--cutout-text,var(--ink))}
   .stage{width:38%;aspect-ratio:1.12;background:radial-gradient(#a80019 19%,transparent 20%) 0 0/4px 4px,var(--red)}
   .pose{position:absolute;inset:0;z-index:2;overflow:hidden}
   .loud{background-color:var(--yellow)}
   .badge{position:absolute;z-index:4;width:39%;aspect-ratio:1;left:2%;bottom:-7%;background:var(--w);border:2px solid;transform:rotate(-8deg);box-shadow:2px 3px var(--ink)}
-  .copy{padding-left:1.4cqw}
+  .copy{padding-left:1.4cqw;color:var(--cutout-text,var(--ink))}
   button{cursor:ew-resize}
   .bell{position:absolute;width:92%;top:1%;left:3%;z-index:2;transform:rotate(-12deg);transform-origin:50% 12%}
   .clapper{transform-origin:50% 65%}

@@ -5,7 +5,7 @@ function queuePortrait(i,active){
  const [x,y,w]=[ [80,-17,146],[80,-12,149],[71,-11,148] ][i]
  const photo=(name,paper)=>rect(90,0,133,105,paper)+sprite(name,index,x,y,w)
  return clip(rect(90,0,133,105),photo('voices',active?Y:R)+
-   layer('persona',photo('avengers',active?R:Y)))
+   layer('alterEgo',photo('masks',active?R:Y)))
 }
 function showPortrait(node,masked){
  const previous=node.dataset.masked

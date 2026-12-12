@@ -1,55 +1,93 @@
 # Cutout
 
-Twelve everyday web controls with paper masks, moving type and a hip-hop soundtrack. Drag a bookmark to change a record sleeve. Shred a track, then crank it back together. Pull a cord and the station fox falls asleep.
+Twelve web controls from Dead Air FM, a pirate radio station. Scratch a record to change the mix. Pull a cord to put the fox to sleep. Undo sends a ticket backwards through a paper shredder.
 
-<img src="docs/day.png" alt="The masked fox celebrates in light mode" width="49%"> <img src="docs/night.png" alt="The fox asleep on the desk in dark mode" width="49%">
+Each control is one plain JavaScript file. Its artwork, fonts, audio and license notices travel with it. Load the script and use its custom element in HTML.
 
-## Run it
+![Cutout, all twelve controls](gallery/title.jpg)
 
-Use Node.js 20 or newer. The build has no npm dependencies. Serve the result over localhost with Python 3 or another static file server.
+## The twelve
+
+| Control | Element | Gesture |
+| --- | --- | --- |
+| [01 Cast Call](assignee/) | `<cutout-assignee>` | Slide down the list to choose a host. |
+| [02 No Peeking](password/) | `<cutout-password>` | Pull the star across the eyes to reveal the demo password. |
+| [03 Save for Later](save/) | `<cutout-save>` | Pull the bookmark to save the record sleeve. |
+| [04 Night Circuit](scratch/) | `<cutout-scratch>` | Play the beat and scratch the vinyl in either direction. |
+| [05 Sound Check](mute/) | `<cutout-mute>` | Slide the switch to ring the bell. |
+| [06 Paper Jam](undo/) | `<cutout-undo>` | Shred Take 07 and wind the five pieces back together. |
+| [07 Carbon Copy](copy/) | `<cutout-copy>` | Pull a duplicate ticket to copy the link. |
+| [08 Hot Mic](voice/) | `<cutout-voice>` | Hold the microphone to record a voice message. |
+| [09 Cut in Line](queue/) | `<cutout-queue>` | Lift a track to reorder the queue. |
+| [10 Close Up](avatar/) | `<cutout-avatar>` | Swipe through the cast or crop your own photo. |
+| [11 Star Power](rating/) | `<cutout-rating>` | Slide across the row to rate the mix. |
+| [12 Night Shift](theme/) | `<cutout-theme>` | Pull the light cord to put the station fox to sleep. |
+
+## The look
+
+Heavy black ink, off-white paper, red folds and gold stars. Each masked expression is a separate drawing. The [making of](making-of/) shows how the prints line up, how the strips weave around the cast and where the scratch sounds come from.
+
+## Try them
+
+Open the [gallery](gallery/) in a local server. Run this from the repository root and visit [localhost:8000](http://localhost:8000/).
 
 ```sh
-node build.mjs
-python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+python3 -m http.server 8000
 ```
 
-Open [the player](http://localhost:8000/) in a current browser. To open a specific control, append its number to the URL, like [#06](http://localhost:8000/#06). On a phone, use an HTTPS origin for microphone and clipboard access.
+Every demo also works on its own. Try [Paper Jam](http://localhost:8000/undo/) or [just the control](http://localhost:8000/undo/?embed=1).
 
-| Side A | Gesture | Side B | Gesture |
-| --- | --- | --- | --- |
-| 01 Cast Call | Slide through the cast to assign a host | 07 Carbon Copy | Pull a duplicate ticket to copy a sample link |
-| 02 No Peeking | Slide the star to reveal a demo password | 08 Hot Mic | Hold to record, slide left to cancel |
-| 03 Save for Later | Pull the bookmark down | 09 Cut in Line | Drag a track and pause to audition the edit |
-| 04 Night Circuit | Play and scratch the vinyl | 10 Close Up | Swipe or tap a portrait, then save the crop |
-| 05 Sound Check | Slide the switch to ring the bell | 11 Star Power | Drag across the stars to rate the mix |
-| 06 Paper Jam | Shred the ticket and reverse the crank | 12 Night Shift | Pull or tap the light cord |
+## Use one
 
-The demo keeps state in memory. Photos and voice recordings stay in the browser. Voice recording requires microphone permission and stops after one minute. Copy writes an example.org URL. The password field is for demonstration only. Use the SFX switch to mute interaction cues. The record player has separate transport controls.
+```sh
+npx shadcn add finktheartist/cutout/undo
+```
 
-## Use a control
-
-The first six controls are custom elements. Copy the built `dist/elements.js` into your page alongside the license notices. The standalone script includes its portraits, audio cues and Anton font.
+Replace `undo` with any directory name in the table. Or copy [undo.js](undo/undo.js) to `public/cutout/`. Your page needs only the script and the element.
 
 ```html
-<cutout-save></cutout-save>
-<script src="elements.js"></script>
+<script src="/cutout/undo.js"></script>
+<cutout-undo></cutout-undo>
 <script>
-  document.querySelector('cutout-save').addEventListener('change', event => {
-    console.log('Saved', event.detail.value)
+  document.querySelector('cutout-undo').addEventListener('change', event => {
+    console.log(event.detail.value ? 'Shredded' : 'Restored')
   })
 </script>
 ```
 
-The other tags are `cutout-assignee`, `cutout-password`, `cutout-scratch`, `cutout-mute` and `cutout-undo`. They use Shadow DOM by default. The player uses scoped light DOM where supported to make frame capture easier.
+Read the current state from `.value`. Each control uses Shadow DOM. Scripts share `window.Cutout` for font registration and events. The [registry](registry.json) and [text guide](llms.txt) list the files and APIs.
 
-Side B uses six scene functions and a shared SVG stage. Start with `src/index.html` for routing, `src/actions.js` for copy, mic and queue, and `src/studio.js` for crop, rating and theme. Each scene returns a cleanup function. Motion lives in `src/common.js` and `src/motion.js`. The scene helpers expect one player per document.
+## Make your own
 
-## Make changes
+Start with the [Cutout skill](skills/cutout/SKILL.md) and its [working button](skills/cutout/starter.html). The starter shows the focus target, state, animation and change event together.
 
-Edit the files in `src/`, then run `node build.mjs` again. The output folder is disposable. Run `node tools/check.mjs` after building for a quick check of scripts, embedded resources and player assets.
+## Working on this repo
 
-The Web Audio deck uses `src/platter.js` and `src/sound.js`. The checked-in cue kit and beat are generated locally from oscillators and seeded noise. To remake them, run `python3 tools/synthesize.py` with NumPy, SciPy and SoundFile installed, then rebuild. No samples or API keys are required.
+Edit the source in `src/`, the shared helper in `core.js` and the control descriptions in `tools/spec.mjs`. Run these commands with a recent Node.js version.
 
-## Credits and license
+```sh
+node tools/build.mjs
+node tools/docs.mjs
+node tools/build.mjs --check
+node tools/docs.mjs --check
+```
 
-Made by Justin Finkelman. The character artwork was created with AI assistance for this project. The code, project illustrations and original audio are distributed under the [MIT license](LICENSE). The bundled [Anton](fonts/anton-OFL.txt) and [Archivo Black](fonts/archivoblack-OFL.txt) fonts retain their SIL Open Font License notices.
+With the local server running, install the browser driver for tests and run the suite. Set `CHROME` to your Chromium executable if it lives outside `/usr/bin/chromium`.
+
+```sh
+npm install --no-save --package-lock=false playwright-core
+node tools/test.mjs http://localhost:8000/gallery/
+```
+
+To build the original two-sided player, run `node build.mjs`, then `node tools/check.mjs`. Open [the player](http://localhost:8000/dist/) on the same server. The standalone scripts and the player use the same source drawings. To rebuild the sound kit, run `python3 tools/synthesize.py` with NumPy, SciPy and SoundFile installed.
+
+## Limits
+
+- These are interactive examples. The people, tracks, password and link are fixtures. Supply your own persistence and form integration. Never use the demo password for an account.
+- Microphone access, clipboard writes and the audio worklet work best on HTTPS or localhost. The voice control asks permission and stops at one minute. Recordings and photos stay on the device.
+- Each script embeds its own assets. The largest is roughly 5.6 MiB. Load only the controls you need. A strict content security policy must allow the embedded media and the deck's blob worklet.
+- The automated suite uses Chromium with simulated touch and microphone input. Physical phones, other engines and screen readers need separate testing.
+
+## License
+
+Made by Justin Finkelman with AI-assisted illustrations and synthesized sound. The code, original art and sound are [MIT licensed](LICENSE). [Anton](fonts/anton-OFL.txt) and [Archivo Black](fonts/archivoblack-OFL.txt) retain their SIL Open Font Licenses.

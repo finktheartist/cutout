@@ -80,13 +80,13 @@ function crop(root){
  const snap=i=>{
   const dir=i<pos?-1:1
   removePrint()
-  chosenPortrait=wrap(i);cue('tick',.37)
+  chosenPortrait=wrap(i);changed(root,chosenPortrait);cue('tick',.37)
   shutter(dir)
   slide(pos,i,275,()=>draw(chosenPortrait))
  }
  atlas.onload=()=>{if(!disposed){set.disabled=false;draw(pos)}}
  atlas.onerror=()=>{if(!disposed&&!own)announce($,'Could not load the cast. Try a photo.')}
- atlas.src='avengers.webp'
+ atlas.src='masks.webp'
  draw(pos)
  // Keep quick successive gestures on the same unwrapped turn, including
  // when the previous slide is still settling across the end of the reel.
@@ -121,7 +121,7 @@ function crop(root){
  const file=$('.file'),upload=$('.import')
  upload.onclick=()=>{
   removePrint()
-  if(own){own=false;set.disabled=!atlas.naturalWidth;upload.textContent='+ Photo';panY=dx=0;draw(chosenPortrait);return}
+  if(own){own=false;set.disabled=!atlas.naturalWidth;upload.textContent='+ Photo';changed(root,chosenPortrait);panY=dx=0;draw(chosenPortrait);return}
   file.click()
  }
  file.onchange=()=>{
@@ -129,7 +129,7 @@ function crop(root){
   if(url)URL.revokeObjectURL(url)
   custom.onload=()=>{
    if(disposed)return
-   slide.stop();own=true;set.disabled=false;dx=panY=0;zoom=1.16;upload.textContent='Cast';draw(chosenPortrait)
+   slide.stop();own=true;changed(root,null);set.disabled=false;dx=panY=0;zoom=1.16;upload.textContent='Cast';draw(chosenPortrait)
    announce($,'Drag to frame your photo.')
   }
   custom.onerror=()=>announce($,'Choose another image.')
@@ -252,15 +252,15 @@ function rating(root){
   end(cancel){
    dragging=false
    if(cancel)draw(origin,true)
-   else {starsValue=current;follow(position,centers[current-1],185)}
+   else {starsValue=current;changed(root,current);follow(position,centers[current-1],185)}
   }
  })
  opts.forEach((b,i)=>{
-  b.onclick=e=>{if(e.detail===0){draw(i+1);starsValue=i+1}}
+  b.onclick=e=>{if(e.detail===0){draw(i+1);starsValue=i+1;changed(root,starsValue)}}
   b.onkeydown=e=>{
    const j={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,Home:-5,End:5}[e.key]
    if(!j)return
-   e.preventDefault();starsValue=clamp(i+1+j,1,5);draw(starsValue);opts[starsValue-1].focus()
+   e.preventDefault();starsValue=clamp(i+1+j,1,5);draw(starsValue);changed(root,starsValue);opts[starsValue-1].focus()
   }
  })
  draw(starsValue,true)
@@ -269,6 +269,7 @@ function rating(root){
 
 let dark=false
 function night(root){
+ const themeTarget=root.getRootNode().host?root:document.documentElement
  const skyline=rep(12,i=>{
   const h=45+(i*31)%92
   return at(i*66,364-h,rect(0,0,62,h,'#302d3e')+rep(3,k=>rect(9+k*14,12,6,8,'#635967')))
@@ -332,8 +333,8 @@ function night(root){
   t=clamp(v)
   const crossed=t>=.5
   if(latched!==crossed){
-   document.documentElement.classList.toggle('night',crossed)
-   latched=crossed;cue('tick',.65,crossed?.73:1.35);roomTone(crossed)
+   themeTarget.classList.toggle('night',crossed)
+   latched=crossed;changed(root,crossed);cue('tick',.65,crossed?.73:1.35);roomTone(crossed)
    const sign=crossed?1:-1
    punch($('.lampTag'),435)
    if(crossed)nodOff(70);else celebrate(50)
@@ -376,7 +377,7 @@ function night(root){
  }
  const commit=(v,immediate=false)=>{
   dark=v;cord.setAttribute('aria-checked',v)
-  if(immediate)document.documentElement.classList.toggle('night',v)
+  if(immediate)themeTarget.classList.toggle('night',v)
   setLabel($('.lampTag'),v?'LIGHTS ON':'LIGHTS OUT')
   if(immediate)draw(+dark)
   else release(+dark)
@@ -392,5 +393,5 @@ function night(root){
  })
  commit(dark,true)
  if(!dark)celebrate(0,true)
- return ()=>{document.documentElement.classList.toggle('night',dark);cancelAnimationFrame(frame);silence();context?.close();document.removeEventListener('cutout-silence',silence)}
+ return ()=>{themeTarget.classList.toggle('night',dark);cancelAnimationFrame(frame);silence();context?.close();document.removeEventListener('cutout-silence',silence)}
 }

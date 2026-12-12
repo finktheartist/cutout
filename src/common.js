@@ -79,3 +79,9 @@ function grab(el,{start,move,end,tap}){
 const X=(el,e)=>(e.clientX-el.getBoundingClientRect().left)*1000/el.clientWidth
 const Ypos=(el,e)=>(e.clientY-el.getBoundingClientRect().top)*510/el.getBoundingClientRect().height
 function announce($,text){$('.status').textContent=text}
+
+// The original single-scene player mounts directly in the document.
+function changed(root,value){
+ const host=root.getRootNode().host
+ if(host)window.Cutout.change(host,value)
+}

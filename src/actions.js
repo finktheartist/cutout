@@ -4,7 +4,7 @@ function carbon(root){
   const bg=red?R:W,fg=red?W:K
   const width=red?515:658
   return rect(8,10,width,174)+rect(0,0,width,174,bg,'stroke="#100f12" stroke-width="6"')+
-   clip(rect(0,0,154,174),rect(0,0,154,174,red?Y:R)+rect(0,0,154,174,dots)+sprite(red?'avengers':'voices',0,-24,-11,192))+
+   clip(rect(0,0,154,174),rect(0,0,154,174,red?Y:R)+rect(0,0,154,174,dots)+sprite(red?'masks':'voices',0,-24,-11,192))+
    txt(172,39,'DEAD AIR FM   /   07',18,fg,'m')+txt(170,108,address,53,fg)+line('M172 124H488',fg,3)+txt(172,153,'PRIVATE LISTENING LINK',16,fg,'m')+
    layer(red?'tear':'code',(red?rect(522,10,144,174)+rect(515,0,143,174,R)+line('M515 0H658V174H515',K,6):'')+
    rep(10,i=>rect(514,i*18,3,10,K))+at(536,27,rep(26,i=>rect(i*4,0,1+i*31%3,61)))+
@@ -57,7 +57,7 @@ function carbon(root){
   try{
    await navigator.clipboard.writeText('https://'+address)
    if(disposed)return
-   claim.textContent='COPIED';draw(t);action(tag,[[0,80,-62,20,1.72,1.72,0],[.35,-4,6,-3,.95,.72],[.59,2,-2,1,1.04,1.13],rest],430,lag+93);cue('pull',.55)
+   changed(root,'https://'+address);claim.textContent='COPIED';draw(t);action(tag,[[0,80,-62,20,1.72,1.72,0],[.35,-4,6,-3,.95,.72],[.59,2,-2,1,1.04,1.13],rest],430,lag+93);cue('pull',.55)
    announce($,'Link copied')
   }catch{
    if(disposed)return
@@ -143,7 +143,7 @@ function mic(root){
  }
  const clear=()=>{
   player.pause();player.removeAttribute('src')
-  if(preview)URL.revokeObjectURL(preview)
+  if(preview){URL.revokeObjectURL(preview);if(!disposed)changed(root,null)}
   preview=null;listen.hidden=trash.hidden=true;listen.textContent='Play'
   state.textContent='READY';msg.textContent='HOLD TO RECORD';$('.clock').textContent='0:00'
   wave.fill(0);draw()
@@ -204,7 +204,8 @@ function mic(root){
    recorder.onstop=()=>{
     if(id!==token||disposed)return
     if(!chunks.length){clear();talkState(false,true);announce($,'Hold a little longer to record.');return}
-    preview=URL.createObjectURL(new Blob(chunks,{type:chunks[0].type||mime}))
+    const recording=new Blob(chunks,{type:chunks[0].type||mime})
+    preview=URL.createObjectURL(recording);changed(root,recording)
     recordedSeconds=Math.max(.05,(performance.now()-started)/1000)
     player.src=preview;listen.hidden=trash.hidden=false
     for(const [i,b] of [listen,trash].entries())b.animate(reduce.matches?[]:[{opacity:0,translate:'0 -75%',scale:'.54'},{opacity:1,translate:'0 15%',scale:'1.11',offset:.62},{translate:'0 0',scale:'1'}],{duration:365,delay:i*75,fill:'backwards'})
@@ -336,8 +337,8 @@ function queue(root){
   order.forEach((i,j)=>{
    const g=$('.song'+i),b=handles[i],old=+g.dataset.y
    const changed=j!==i
-   showPortrait(g.querySelector('.persona'),changed)
-   if(active===i)showPortrait($('.chosen .persona'),changed)
+   showPortrait(g.querySelector('.alterEgo'),changed)
+   if(active===i)showPortrait($('.chosen .alterEgo'),changed)
    pose(g,140,y(j));g.dataset.y=y(j);g.style.opacity=i===active?0:1
    if(animateRows&&Number.isFinite(old)&&old!==y(j)&&i!==active)
     action(print(i),[[0,0,old-y(j)],[.24,-42,(old-y(j))*.5,-4,.97,1.06],[.55,13,Math.sign(y(j)-old)*11,1,1.035,.92],rest],380)
@@ -383,7 +384,7 @@ function queue(root){
   clearTimeout(timer)
   if(active===null)return
   const next=!cancel&&slot!==lineup.indexOf(active),i=active
-  if(next)lineup=staged
+  if(next){lineup=staged;changed(root,lineup.slice())}
   if(cancel||!next)stop()
   active=null;layout(true)
   if(!reduce.matches){

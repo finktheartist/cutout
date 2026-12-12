@@ -1,0 +1,235 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "cutout",
+  "homepage": "https://github.com/finktheartist/cutout",
+  "items": [
+    {
+      "name": "assignee",
+      "type": "registry:file",
+      "title": "Cast Call",
+      "description": "Slide down the list to choose a host. The card lifts, each candidate puts on a mask, then the selected portrait flies into the byline.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "assignee",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "assignee/assignee.js",
+          "type": "registry:file",
+          "target": "~/public/cutout/assignee.js"
+        }
+      ],
+      "docs": "Load /cutout/assignee.js as a classic script. Insert <cutout-assignee></cutout-assignee> and listen for change. Read event.detail.value. Three fixed sample people."
+    },
+    {
+      "name": "password",
+      "type": "registry:file",
+      "title": "No Peeking",
+      "description": "Pull the star across the eyes to reveal the demo password. One wipe exchanges two prints as the password becomes readable.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "password",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "password/password.js",
+          "type": "registry:file",
+          "target": "~/public/cutout/password.js"
+        }
+      ],
+      "docs": "Load /cutout/password.js as a classic script. Insert <cutout-password></cutout-password> and listen for change. Read event.detail.value. Read-only demonstration. Never use the example as a credential."
+    },
+    {
+      "name": "save",
+      "type": "registry:file",
+      "title": "Save for Later",
+      "description": "Pull the bookmark to save the record sleeve. The sleeve flips to its masked cover and the vinyl slides out. A check marks the saved state.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "save",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "save/save.js",
+          "type": "registry:file",
+          "target": "~/public/cutout/save.js"
+        }
+      ],
+      "docs": "Load /cutout/save.js as a classic script. Insert <cutout-save></cutout-save> and listen for change. Read event.detail.value. The host app handles saving."
+    },
+    {
+      "name": "scratch",
+      "type": "registry:file",
+      "title": "Night Circuit",
+      "description": "Play the beat and scratch the vinyl in either direction. The hand becomes a glove. Playback follows the direction and speed of the drag.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "scratch",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "scratch/scratch.js",
+          "type": "registry:file",
+          "target": "~/public/cutout/scratch.js"
+        }
+      ],
+      "docs": "Load /cutout/scratch.js as a classic script. Insert <cutout-scratch></cutout-scratch> and listen for change. Read event.detail.value. AudioWorklet needs HTTPS or localhost. The value is a mix number from 1 to 5."
+    },
+    {
+      "name": "mute",
+      "type": "registry:file",
+      "title": "Sound Check",
+      "description": "Slide the switch to ring the bell. The singer leans into a note as the bell rings.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "mute",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "mute/mute.js",
+          "type": "registry:file",
+          "target": "~/public/cutout/mute.js"
+        }
+      ],
+      "docs": "Load /cutout/mute.js as a classic script. Insert <cutout-mute></cutout-mute> and listen for change. Read event.detail.value. True means alerts are on. This switch only plays a test sound."
+    },
+    {
+      "name": "undo",
+      "type": "registry:file",
+      "title": "Paper Jam",
+      "description": "Shred Take 07 and wind the five pieces back together. The rollers feed the paper through five slits. Turn the crank to line the strips up again.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "undo",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "undo/undo.js",
+          "type": "registry:file",
+          "target": "~/public/cutout/undo.js"
+        }
+      ],
+      "docs": "Load /cutout/undo.js as a classic script. Insert <cutout-undo></cutout-undo> and listen for change. Read event.detail.value. True means shredded. The ticket is a sample track and no files are deleted."
+    },
+    {
+      "name": "copy",
+      "type": "registry:file",
+      "title": "Carbon Copy",
+      "description": "Pull a duplicate ticket to copy the link. A second ink print peels away. A receipt confirms the clipboard write.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "copy",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "copy/copy.js",
+          "type": "registry:file",
+          "target": "~/public/cutout/copy.js"
+        }
+      ],
+      "docs": "Load /cutout/copy.js as a classic script. Insert <cutout-copy></cutout-copy> and listen for change. Read event.detail.value. Copies an example.org link. A selectable fallback appears when access is denied."
+    },
+    {
+      "name": "voice",
+      "type": "registry:file",
+      "title": "Hot Mic",
+      "description": "Hold the microphone to record a voice message. The speech balloon grows out of the singer’s mouth. Its bars follow the input level.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "voice",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "voice/voice.js",
+          "type": "registry:file",
+          "target": "~/public/cutout/voice.js"
+        }
+      ],
+      "docs": "Load /cutout/voice.js as a classic script. Insert <cutout-voice></cutout-voice> and listen for change. Read event.detail.value. Needs microphone permission on HTTPS or localhost. The value is a local audio Blob or null. Recordings stop after 60 seconds."
+    },
+    {
+      "name": "queue",
+      "type": "registry:file",
+      "title": "Cut in Line",
+      "description": "Lift a track to reorder the queue. A claw pulls the row out. Pause in a gap to hear two beats before dropping it.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "queue",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "queue/queue.js",
+          "type": "registry:file",
+          "target": "~/public/cutout/queue.js"
+        }
+      ],
+      "docs": "Load /cutout/queue.js as a classic script. Insert <cutout-queue></cutout-queue> and listen for change. Read event.detail.value. Three sample tracks. The value lists their zero-based indices in playback order."
+    },
+    {
+      "name": "avatar",
+      "type": "registry:file",
+      "title": "Close Up",
+      "description": "Swipe through the cast or crop your own photo. Each preview slides into the center and puts on its mask. Set prints the circular crop.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "avatar",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "avatar/avatar.js",
+          "type": "registry:file",
+          "target": "~/public/cutout/avatar.js"
+        }
+      ],
+      "docs": "Load /cutout/avatar.js as a classic script. Insert <cutout-avatar></cutout-avatar> and listen for change. Read event.detail.value. Zero-based carousel index, or null for a local photo. Exports a 512 × 512 PNG."
+    },
+    {
+      "name": "rating",
+      "type": "registry:file",
+      "title": "Star Power",
+      "description": "Slide across the row to rate the mix. The stars flip to gold and the score follows the pointer.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "rating",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "rating/rating.js",
+          "type": "registry:file",
+          "target": "~/public/cutout/rating.js"
+        }
+      ],
+      "docs": "Load /cutout/rating.js as a classic script. Insert <cutout-rating></cutout-rating> and listen for change. Read event.detail.value. Whole scores from 1 to 5."
+    },
+    {
+      "name": "theme",
+      "type": "registry:file",
+      "title": "Night Shift",
+      "description": "Pull the light cord to put the station fox to sleep. The shade closes in nine strips. The fox lands on the desk, breathes and snores.",
+      "author": "Justin Finkelman <https://github.com/finktheartist>",
+      "categories": [
+        "theme",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "theme/theme.js",
+          "type": "registry:file",
+          "target": "~/public/cutout/theme.js"
+        }
+      ],
+      "docs": "Load /cutout/theme.js as a classic script. Insert <cutout-theme></cutout-theme> and listen for change. Read event.detail.value. True means night. Set the surrounding theme in your change listener."
+    }
+  ]
+}

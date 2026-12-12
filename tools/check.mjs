@@ -12,7 +12,7 @@ for(const file of files.filter(name=>name.endsWith('.js'))){
  assert(html.includes('src="'+file+'"'),file)
 }
 for(const [,js] of html.matchAll(/<script>([^]*?)<\/script>/g))new Script(js)
-for(const name of ['voices.webp','objects.webp','avengers.webp','fox-mask.webp','beat.wav',
+for(const name of ['voices.webp','objects.webp','masks.webp','fox-mask.webp','beat.wav',
  'anton.woff2','archivo.woff2','anton-OFL.txt','archivoblack-OFL.txt','LICENSE','style.css']){
  assert(files.includes(name),name)
 }
