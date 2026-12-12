@@ -163,18 +163,19 @@ class Assignee extends Widget{
   if(this.printClone)return
   const names=['Kit Mori','Rue Bell','Max Ito'],jobs=['Host','Producer','Engineer']
   this.ui(`
-  :host{position:relative;min-height:clamp(272px,72vw,302px)}
+  :host{position:relative}
   .toggle{width:100%;background:var(--ink);color:var(--w);position:relative;display:flex;align-items:center;gap:16px;min-height:72px;text-align:left;border-bottom:4px solid var(--red)}
   .toggle{isolation:isolate;overflow:hidden}
   .toggle .mini{z-index:2}
   .toggle span:not(.mini){position:relative;z-index:4}
-  .flight{position:absolute;z-index:7;pointer-events:none;overflow:hidden;filter:drop-shadow(2px 0 var(--w))}
   .toggle:before{content:'';position:absolute;inset:0 68% 0 0;background:var(--red);clip-path:polygon(0 0,100% 0,75% 100%,0 100%)}
   .mini{width:28%;height:68px;position:relative;overflow:hidden;clip-path:polygon(0 0,100% 0,84% 100%,0 100%)}
   .toggle strong{display:block;font:24px/1.1 Cutout,sans-serif;letter-spacing:.025em}
   .toggle small{font:700 11px/1.5 monospace;color:#ffde31;text-transform:uppercase;letter-spacing:.1em}
   .caret{margin-left:auto;font:900 21px Arial;padding:0 24px 0 0}
-  .stage{height:48cqw;min-height:160px;margin-top:8px;overflow:hidden;background:radial-gradient(#99001b 21%,transparent 22%) 0 0/5px 5px,var(--red);box-shadow:4px 5px var(--ink)}
+  /* Reserve the menu footprint so the trigger stays under the pointer. */
+  .slot{height:max(48cqw,160px);margin-top:8px}
+  .stage{height:100%;cursor:pointer;overflow:hidden;background:radial-gradient(#99001b 21%,transparent 22%) 0 0/5px 5px,var(--red);box-shadow:4px 5px var(--ink)}
   .stage:before{position:absolute;content:'';inset:0;background:#0d0c0d;clip-path:polygon(0 7%,87% 0,0 68%,100% 21%,100% 36%,0 100%)}
   .face{position:absolute;z-index:2;right:-3%;top:0;width:58%;aspect-ratio:.81;overflow:hidden}
   .mini .face{width:105%;right:0;top:-7%}
@@ -194,10 +195,10 @@ class Assignee extends Widget{
   .toggle[aria-expanded=true] .caret{color:var(--yellow)}
   @media(prefers-reduced-motion:no-preference){.list button{transition:translate .16s}.stage .face{transition:translate .18s}}
   `,`<span class="caption">Assigned to</span><button class="toggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="choices"><span class="mini"></span><span><strong></strong><small></small></span><span class="caret">▾</span></button>
-  <div class="stage" hidden><div class="burst"></div><div class="role"></div><div class="list" role="listbox" aria-label="Assign to" id="choices">${names.map((name,i)=>`<button role="option" tabindex="-1"><svg viewBox="0 0 200 50" preserveAspectRatio="none" aria-hidden="true"><path fill="#ed0623" stroke="#fffaf0" stroke-width="2.5" d="M2 2H175L198 25 175 48H2Z"/></svg><span>0${i+1}</span>${name}</button>`).join('')}</div></div>`)
+  <div class="slot"><div class="stage" hidden><div class="burst"></div><div class="role"></div><div class="list" role="listbox" aria-label="Assign to" id="choices">${names.map((name,i)=>`<button role="option" tabindex="-1"><svg viewBox="0 0 200 50" preserveAspectRatio="none" aria-hidden="true"><path fill="#ed0623" stroke="#fffaf0" stroke-width="2.5" d="M2 2H175L198 25 175 48H2Z"/></svg><span>0${i+1}</span>${name}</button>`).join('')}</div></div></div>`)
   const trigger=this.$('.toggle'),stage=this.$('.stage'),opts=[...this.$('.list').children]
   let active=0,chosen=0
-  let assigned=false
+  let assigned=false,watch
   const face=(i,masked=true)=>'<div class="face">'+portrait(masked?maskedCrew:castArt,[312,284,308][i],[0,49.65,100][i],0,417,true)+'</div>'
   const display=()=>{
    this.value=names[chosen]
@@ -227,40 +228,39 @@ class Assignee extends Widget{
    thread(stage,[[425,4,32],[151,68,8],[380,103,22],[125,155,6]],sign<0)
   }
   const close=refocus=>{
+   watch?.abort()
+   watch=null
    stage.hidden=true;stage.querySelectorAll('.face,.ink').forEach(el=>el.remove())
    trigger.setAttribute('aria-expanded','false');this.$('.caret').textContent='▾'
    if(refocus)trigger.focus({preventScroll:true})
   }
   const open=()=>{
+   if(!stage.hidden)return
+   watch=new AbortController()
+   const outside=e=>{if(!e.composedPath().includes(this))close(false)}
+   for(const type of ['pointerdown','focusin'])document.addEventListener(type,outside,{capture:true,signal:watch.signal})
    cue('open',.41,1,'pick')
    stage.hidden=false;trigger.setAttribute('aria-expanded','true');this.$('.caret').textContent='▴'
    point(chosen);opts[chosen].focus({preventScroll:true})
    motion(stage,[{clipPath:'polygon(0 0,100% 0,100% 0,0 12%)'},{clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)'}],245)
   }
+  // The selected print changes inside the clipped header. Never create a
+  // floating copy, even when a second selection interrupts the first one.
+  const choose=i=>{
+   if(stage.hidden)return
+   cue('lock',.54,1,'pick')
+   chosen=i;assigned=true;display();close(true)
+   const mini=this.$('.mini .face')
+   motion(mini,[{transform:'translateX(38%) scale(1.18) rotate(6deg)'},{transform:'translateX(-4%) scale(1.04)',offset:.64},{transform:'none'}],310)
+   thread(trigger,[[425,60,23],[22,126,15],[212,3,26],[2,92,20]])
+   this.emit(this.value)
+  }
   opts.forEach((b,i)=>{
-   b.onpointerenter=e=>{if(!e.buttons&&e.pointerType!=='touch'){point(i);b.focus({preventScroll:true})}}
-   b.onclick=()=>{
-    const art=[...stage.querySelectorAll('.face')].at(-1)
-    const src=art?.getBoundingClientRect(),dst=this.$('.mini').getBoundingClientRect()
-    const bounds=this.getBoundingClientRect()
-    const scale=bounds.width/this.offsetWidth||1
-    cue('lock',.54,1,'pick')
-    chosen=i;assigned=true;display();close(true);this.emit(this.value)
-    thread(trigger,[[425,60,23],[22,126,15],[212,3,26],[2,92,20]])
-    if(!src||reduce.matches)return
-    this.$('.flight')?.remove()
-    const flight=document.createElement('div')
-    flight.className='mini flight'
-    flight.setAttribute('aria-hidden','true')
-    flight.innerHTML=face(i)
-    flight.style.left=(dst.left-bounds.left)/scale+'px';flight.style.top=(dst.top-bounds.top)/scale+'px'
-    this.surface.append(flight)
-    const dx=(src.left-dst.left)/scale,dy=(src.top-dst.top)/scale
-    const fx=motion(flight,[{transform:'translate('+dx+'px,'+dy+'px) scale(1.8) rotate(-7deg)'},{transform:'translate(-4px,3px) scale(.98)',offset:.8},{transform:'none'}],feel.duration*.67)
-    fx.onfinish=()=>flight.remove()
-    motion(this.$('.mini .face'),[{opacity:0},{opacity:0,offset:.5},{opacity:1}],feel.duration*.58)
-   }
+   b.onpointerenter=e=>{if(!e.buttons&&e.pointerType!=='touch')point(i)}
+   b.onclick=()=>choose(i)
   })
+  stage.onclick=e=>{if(!e.target.closest('.list'))choose(active)}
+  this.closeMenu=()=>close(false)
   let startedClosed
   for(const handle of [trigger,...opts]){
    track(handle,'y',{
@@ -286,16 +286,22 @@ class Assignee extends Widget{
   }
   trigger.onclick=()=>stage.hidden?open():close(false)
   this.onkeydown=e=>{
-   if(e.key==='Escape')close(true)
+   if(e.key==='Escape'&&!stage.hidden)close(true)
+   if(!stage.hidden&&['Enter',' '].includes(e.key)&&opts.includes(e.composedPath()[0])){
+    e.preventDefault();choose(active);return
+   }
    if(['ArrowUp','ArrowDown','Home','End'].includes(e.key)){
     e.preventDefault()
     if(stage.hidden)open()
     else{point(e.key==='Home'?0:e.key==='End'?2:(active+(e.key==='ArrowUp'?2:1))%3);opts[active].focus({preventScroll:true})}
    }
   }
-  this.surface.addEventListener('focusout',()=>queueMicrotask(()=>{if(!this.matches(':focus-within'))close(false)}))
+  this.surface.addEventListener('focusout',e=>{
+   if(e.relatedTarget&&!this.surface.contains(e.relatedTarget))close(false)
+  })
   display()
  }
+ disconnectedCallback(){this.closeMenu?.()}
 }
 class Password extends Widget{
  constructor(){
@@ -310,13 +316,14 @@ class Password extends Widget{
   .tail{position:absolute;z-index:1;inset:0;background:var(--yellow);clip-path:polygon(0 60%,100% 10%,95% 81%,0 78%)}
   .band:after{left:1.4%;width:11%;text-align:center}
   .gaze:after{content:'';position:absolute;z-index:3;inset:0;background:var(--ink);clip-path:polygon(0 90%,100% 100%,0 100%)}
-  .preview{position:absolute;top:0;bottom:0;left:0;width:calc(12ch + 16px);padding-left:12px;background:var(--w);display:flex;align-items:center;font:700 clamp(16px,4.8cqw,20px) monospace;pointer-events:none}
-  .preview:after{content:'';height:100%;width:3px;background:var(--red);position:absolute;left:var(--cut)}
+  .scan{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .scan:before{content:'';position:absolute;inset:0;background:linear-gradient(103deg,transparent 43%,var(--red) 43% 47%,var(--yellow) 47% 53%,transparent 53%);transform:translateX(var(--scan))}
+  .entry{position:relative;min-width:0;flex:1;height:100%}
   .eyes{transition:translate .16s}
   .band:before{content:'';position:absolute;inset:0;background:radial-gradient(#93051a 23%,transparent 24%) 0 0/4px 4px;clip-path:polygon(0 0,45% 0,22% 100%,0 100%)}
   .band:after{content:'★';color:#110f12;font:900 9cqw/1 Arial;position:absolute;top:28%;color:var(--yellow);transform:rotate(14deg)}
   .field{position:relative;display:flex;align-items:center;z-index:5;height:69px;background:var(--w);border:4px solid var(--ink);box-shadow:4px 5px var(--ink)}
-  input{font:700 clamp(16px,4.8cqw,20px) monospace;min-width:0;flex:1;padding:0 12px;color:var(--ink);height:100%}
+  input{font:700 clamp(16px,4.8cqw,20px) monospace;width:100%;padding:0 12px;color:var(--ink);height:100%}
   input[type=password]{letter-spacing:0}
   input:focus-visible{outline-offset:-4px}
   button{font-size:20px;letter-spacing:.04em;background:var(--ink);height:100%;color:var(--w);padding:0 20px 0 30px;clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)}
@@ -324,21 +331,25 @@ class Password extends Widget{
   button:focus-visible{box-shadow:inset 0 0 0 3px #6194ff}
   `,`<label class="caption" for="demo">Demo password</label><div class="stage">
    <div class="gaze" aria-hidden="true"><div class="tail"></div><div class="eyes">${prints(229,93,61)}</div><div class="band"></div></div>
-   <div class="field"><input type="password" autocomplete="off" id="demo" value="NoPeeking!42" readonly><span class="preview" aria-hidden="true"></span><button aria-label="Show password" aria-pressed="false">SHOW</button></div>
+   <div class="field"><div class="entry"><input type="password" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off" id="demo" placeholder="Try typing here"><span class="scan" aria-hidden="true"></span></div><button aria-label="Show password" aria-pressed="false">SHOW</button></div>
   </div>`)
   const button=this.$('button'),input=this.$('input'),band=this.$('.band')
-  const gaze=this.$('.gaze'),eyes=this.$('.eyes'),preview=this.$('.preview')
-  preview.textContent=input.value
+  const gaze=this.$('.gaze'),eyes=this.$('.eyes'),scan=this.$('.scan')
   this.value=false
   const toggle=pull(gaze,'x',()=>-gaze.clientWidth*.68,()=>this.value,t=>{
    turnPrint(eyes,t)
    band.style.translate=(85-85*t)+'% '+(t-1)*12+'%'
    this.$('.tail').style.translate=(80-80*t)+'% 0'
-   const edge=clamp(100-t*100,0,100)+'%'
-   preview.hidden=t<=0||t>=1
-   preview.style.setProperty('--cut',edge)
-   preview.style.clipPath='inset(0 0 0 '+edge+')'
-   input.type=t>=1?'text':'password'
+   scan.style.setProperty('--scan',(62-124*t)+'%')
+   // Keep the only copy of the text in the native editor.
+   const type=t>=.5?'text':'password'
+   if(input.type!==type){
+    const start=input.selectionStart,end=input.selectionEnd,dir=input.selectionDirection
+    const scroll=input.scrollLeft
+    input.type=type
+    input.setSelectionRange(start,end,dir)
+    input.scrollLeft=scroll
+   }
   },shown=>{
    cue(shown?'peek':'hide',.42,1,'band')
    this.value=shown
@@ -354,6 +365,10 @@ class Password extends Widget{
    eyes.style.translate=clamp((e.clientX-r.left)/r.width-.5,-.5,.5)*8+'% 0'
   }
   gaze.onpointerleave=()=>eyes.style.translate=''
+  // A pointer reveal should not dismiss the keyboard or lose the caret.
+  for(const handle of [gaze,button])handle.addEventListener('mousedown',e=>{
+   if(input.matches(':focus'))e.preventDefault()
+  })
   gaze.onclick=button.onclick=toggle
  }
 }

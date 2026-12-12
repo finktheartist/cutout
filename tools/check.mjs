@@ -5,7 +5,7 @@ const dist=new URL('../dist/',import.meta.url)
 const files=readdirSync(dist)
 const read=name=>readFileSync(new URL(name,dist),'utf8')
 const html=read('index.html')
-for(const file of files.filter(name=>name.endsWith('.js'))){
+for(const [,file] of html.matchAll(/<script src="([^"]+)"/g)){
  const source=read(file)
  new Script(source,{filename:file})
  assert.doesNotMatch(source,/ASSET_[A-Z]+|MASKED_[A-Z]+|\/\* (KIT|CUES|MORE_CONTROLS|UNDO|AUDIO_ENGINE) \*\//)

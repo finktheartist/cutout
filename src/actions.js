@@ -57,7 +57,7 @@ function carbon(root){
   try{
    await navigator.clipboard.writeText('https://'+address)
    if(disposed)return
-   changed(root,'https://'+address);claim.textContent='COPIED';draw(t);action(tag,[[0,80,-62,20,1.72,1.72,0],[.35,-4,6,-3,.95,.72],[.59,2,-2,1,1.04,1.13],rest],430,lag+93);cue('pull',.55)
+   changed(root,'https://'+address);claim.textContent='COPIED';draw(t);action(tag,[[0,80,-62,20,1.72,1.72,0],[.35,-4,6,-3,.95,.72],[.59,2,-2,1,1.04,1.13],rest],430,lag+93);cue('carbon',.55)
    announce($,'Link copied')
   }catch{
    if(disposed)return
@@ -176,7 +176,7 @@ function mic(root){
   if(recorder.state!=='inactive')recorder.stop()
   recorder=null;stopStream()
   if(drop){clear();announce($,'Canceled');cue('back',.38)}
-  else{state.textContent='SAVED';msg.textContent='PRIVATE PREVIEW';announce($,'');cue('tick',.23)}
+  else{state.textContent='SAVED';msg.textContent='PRIVATE PREVIEW';announce($,'');cue('saveVoice',.39)}
  }
  async function start(){
   if(held)return
@@ -361,7 +361,7 @@ function queue(root){
   layout(true)
   action($('.chosen'),[[0],[.28,5,0,4,1.015,.94],[.59,-9,-3,-3],rest],405,0,'91% 50%')
   punch($('.next'),350)
-  cue('flip',.23,.88+j*.16)
+  cue('slot',.23,.88+j*.16)
   clearTimeout(timer);stop();announce($,'')
   if(j!==lineup.indexOf(active)){
    const next=staged[j+1],prev=staged[j-1]
@@ -378,7 +378,7 @@ function queue(root){
   action(grip,[[0,0,-230,7,.94,1,0],[.32,0,18,-2,1,.93],[.55,0,-7,2],rest],385,0,'50% 90%')
   action($('.chosen'),[[0,-37,-6,6],[.26,-27,8,7,1.025,.88],[.49,13,-15,-5,.99,1.05],rest],545,0,'91% 50%')
   punch($('.next'));sweep(slot)
-  cue('open',.25);announce($,'')
+  cue('lift',.36);announce($,'')
  }
  function finish(cancel){
   clearTimeout(timer)
@@ -401,7 +401,7 @@ function queue(root){
   action(print(i),[[0,40,diff,-6],[.26,18,-19,-4,1.035,.98],[.47,-3,7,1.2,1.085,.76],[.66,0,-6,-1,.98,1.12],rest],515)
   if(next)sweep(dest,true)
   if(next){
-   cue('stamp',.27)
+   cue('drop',.4)
    for(const j of lineup)if(j!==i){
     const sign=Math.sign(lineup.indexOf(j)-dest)
     action(print(j),[[0],[.29,0,sign*13,sign*.9],[.59,0,-sign*3],rest],340,197)

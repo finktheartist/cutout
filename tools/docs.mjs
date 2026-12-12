@@ -14,6 +14,7 @@ const head=title=>`<!doctype html>
 <link rel="stylesheet" href="../gallery/style.css">
 <script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.className='embed'</script>
 </head>`
+const credit='<a href="https://elevenlabs.io/">SFX by elevenlabs.io</a>'
 const foot='<script defer src="../gallery/page.js"></script>\n</body></html>\n'
 const md=(...lines)=>lines.join('\n')+'\n'
 for(const s of specs){
@@ -23,7 +24,7 @@ for(const s of specs){
  const element='<'+tag+'></'+tag+'>'
  const install='npx shadcn add finktheartist/cutout/'+id
  const example='<script src="/cutout/'+id+'.js"></script>\n'+element
- const docs='Load /cutout/'+id+'.js as a classic script. Insert '+element+' and listen for change. Read event.detail.value. '+limits
+ const docs='Load /cutout/'+id+'.js as a classic script. Insert '+element+' and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. '+limits
  const prompt='Add '+name+' from '+repo+' to this page. '+hint+' Run '+install+' or copy '+file+' into public/cutout/. '+docs+' Keep the artwork and audio inside the file. Test with touch and keyboard.'
  const script='<script defer src="../'+file+'"></script>'
  scripts.push(script)
@@ -36,12 +37,12 @@ for(const s of specs){
  cards.push(card)
  put(id+'/index.html',head(name+' · Cutout')+`
 <body class="solo"><header><a href="../gallery/">← Cutout</a><a href="${repo}/tree/main/${id}">Source ↗</a></header>
-<main>${card}</main>
+<main>${card}</main><footer>${credit}</footer>
 ${script}\n${foot}`)
  put(id+'/README.md',md('# '+name,'',hint+' '+use,'','## Run it','',
  'From the repository root, run `python3 -m http.server 8000` and open [the demo](http://localhost:8000/'+id+'/). Add `?embed=1` to hide the page controls.','',
  '## Use it','','```sh',install,'```','',
- 'Or copy ['+id+'.js]('+id+'.js) ('+size+' KiB) into `public/cutout/`. Keep the [license](../LICENSE) and both [font notices](../fonts/) with your distribution.','',
+ 'Or copy ['+id+'.js]('+id+'.js) ('+size+' KiB) into `public/cutout/`. Credit [SFX by elevenlabs.io](https://elevenlabs.io/). Keep the [license](../LICENSE) and both [font notices](../fonts/) with your distribution.','',
  '```html',example,'<script>',"  document.querySelector('"+tag+"').addEventListener('change', event => {",
  id==='theme'?"    document.body.classList.toggle('night', event.detail.value)":"    console.log(event.detail.value)",'  })','</script>','```','',
  '| Attribute or property | Meaning |','| --- | --- |','| `hidden` | Standard HTML visibility attribute |',
@@ -60,7 +61,7 @@ put('gallery/index.html',head('Cutout · Dead Air FM')+`
 <div class="mast"><h1 aria-label="Cutout">${[...'CUTOUT'].map(c=>'<span aria-hidden="true">'+c+'</span>').join('')}</h1>
 <p>12 WEB CONTROLS</p></div>
 <main>${cards.join('\n')}</main>
-<footer>Made by Justin Finkelman <a href="${repo}/tree/main/making-of">Making of ↗</a></footer>
+<footer>Made by Justin Finkelman ${credit} <a href="${repo}/tree/main/making-of">Making of ↗</a></footer>
 ${scripts.join('\n')}\n${foot}`)
 put('skills/cutout/core.js',read('core.js'))
 console.log('12 demos, guides, gallery and registry verified')

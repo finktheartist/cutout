@@ -57,18 +57,23 @@ def rhodes(notes,dur,decay=4):
   phase=2*np.pi*f*(t+.00032*np.sin(t*19))+i*.42
   out+=(np.sin(phase+.79*np.sin(phase*2)*np.exp(-12*t))+.12*np.sin(phase*3.01))*np.exp(-decay*t)
  return norm(filt(out,3300)*env(t,.008,.055))
-def make():
+def make(recordings=None,render=None):
  k,s,h=kick(),snare(),hat()
- a,b=scratch(.36),scratch(.27,True,195)
- c,d=scratch(.5,True,105),scratch(.46,False,124)
- rip,slap=paper(.32,49,4),paper(.18,14,34)
- grind=paper(.68,30,1)
+ if recordings:
+  a,b,c,d,rip,slap,grind=recordings
+ else:
+  a,b=scratch(.36),scratch(.27,True,195)
+  c,d=scratch(.5,True,105),scratch(.46,False,124)
+  rip,slap=paper(.32,49,4),paper(.18,14,34)
+  grind=paper(.68,30,1)
  def cue(name,*events):
   mix=np.zeros(round(R*1.6))
   for event in events:add(mix,*event)
   n=np.flatnonzero(abs(mix)>.0005)[-1]+200
   mix=norm(np.tanh(mix[:n]*1.46))
-  sf.write(root/(name+'.wav'),resample_poly(mix*.87,2,3),32000)
+  pcm=resample_poly(mix*.87,2,3)
+  if render:render(name,pcm)
+  else:sf.write(root/(name+'.wav'),pcm,32000)
  cue('open',(0,slap,.46),(0,a,.52),(.035,k,.58))
  cue('flip',(0,b[:5400]*env(time(.1125)),.57),(0,h,.36))
  cue('lock',(0,k,.65),(0,s,.47),(0,slap,.5),(.01,rhodes([50,57,60,65,69],.46,7),.41))
@@ -83,6 +88,22 @@ def make():
  cue('shred',(0,k,.69),(0,s,.29),(.05,rip,.36),(.12,grind,.38),(.075,c,.65),(.53,b,.45))
  cue('wind',(0,d[::-1],.47),(.035,grind[::-1],.3),(.19,a,.43),(.46,b[::-1],.48))
  cue('tick',(0,slap[:2400]*env(time(.05),.0005,.014),.65),(0,h[:2400]*env(time(.05)),.5))
+ if render:
+  # Side B. Match the transients to the physical part that moves.
+  def cut(x,seconds):
+   t=time(seconds)
+   return x[:len(t)]*env(t,.001,.021)
+  cue('carbon',(0,rip,.56),(.04,cut(b[::-1],.17),.47),(.18,slap,.68),(.197,s,.38))
+  cue('saveVoice',(0,slap,.53),(.022,cut(a,.13),.26),(.05,rhodes([62,69,72],.32,10),.51))
+  cue('lift',(0,slap,.48),(.025,cut(a[::-1],.19),.51),(.012,cut(k,.19),.38))
+  cue('slot',(0,cut(b,.086),.46),(0,cut(h,.08),.54))
+  cue('drop',(0,slap,.57),(0,k,.63),(.016,cut(s,.19),.28))
+  cue('swipe',(0,cut(d,.19),.52),(.101,cut(slap,.085),.53))
+  cue('shutter',(0,cut(slap,.085),.59),(.074,cut(rip,.097),.48),(.085,k,.38),(.11,rhodes([57,64,72],.33,8),.38))
+  cue('star',(0,cut(slap,.061),.35),(0,cut(b,.075),.25),(.015,rhodes([74,81],.37,9),.72))
+  cue('dim',(0,slap,.56),(.042,d[::-1],.41),(.08,k,.44),(.19,rhodes([45,53,60],.58,6),.49))
+  cue('wake',(0,slap,.52),(.03,a,.45),(.06,rhodes([57,65,72],.42,8),.56),(.17,rhodes([76,81],.32,9),.4))
+  return
  # 90 BPM, a staggered snare and alternating off-beat hats.
  beat=60/90
  song=np.zeros((round(16*beat*R),2))

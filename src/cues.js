@@ -1,4 +1,4 @@
-// Original synthesized samples. See tools/synthesize.py.
+// SFX by elevenlabs.io, mixed with original synthesis. See tools/remix.py.
 const samples=/* KIT */
 const buffers=new Map(), voices=new Map()
 let audio,quietTimer

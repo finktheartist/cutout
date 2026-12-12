@@ -80,7 +80,7 @@ function crop(root){
  const snap=i=>{
   const dir=i<pos?-1:1
   removePrint()
-  chosenPortrait=wrap(i);changed(root,chosenPortrait);cue('tick',.37)
+  chosenPortrait=wrap(i);changed(root,chosenPortrait);cue('swipe',.42,1,'portrait')
   shutter(dir)
   slide(pos,i,275,()=>draw(chosenPortrait))
  }
@@ -106,7 +106,7 @@ function crop(root){
   end(cancel,moved){
    if(cancel){panY=oldY;dx=ox;draw(chosenPortrait);return}
    if(!moved)return
-   if(own){shutter();cue('tick',.33)}
+   if(own){shutter();cue('swipe',.33)}
    else snap(base+(Math.abs(travel)>.22?Math.sign(travel):0))
   },
   tap(e){if(!own)snap(selected()+(e.detail&&X(root,e)<290?-1:1))}
@@ -145,7 +145,7 @@ function crop(root){
   ctx.drawImage(frame,38*ratio,38*ratio,334*ratio,334*ratio,0,0,512,512)
   const a=document.createElement('a')
   a.download='cutout-avatar.png';a.href=print.toDataURL('image/png');a.click()
-  removePrint();shutter(1,true);stamp(set);cue('stamp',.52)
+  removePrint();shutter(1,true);stamp(set);cue('shutter',.52)
   if(!reduce.matches){
    const card=document.createElement('div')
    card.setAttribute('aria-hidden','true')
@@ -236,7 +236,7 @@ function rating(root){
   setLabel($('.caption'),ratingText[n])
   if(silent){follow.stop();place(centers[n-1]);return}
   if(!dragging)follow(position,centers[n-1],200)
-  cue(rising?'ring':'flip',.34,2**([0,0,3,5,7,10][n]/12),'rating')
+  cue(rising?'star':'flip',.34,2**([0,0,3,5,7,10][n]/12),'rating')
   punch($('.caption'),295)
   if(!rising)accent(n-1,80)
  }
@@ -334,7 +334,7 @@ function night(root){
   const crossed=t>=.5
   if(latched!==crossed){
    themeTarget.classList.toggle('night',crossed)
-   latched=crossed;changed(root,crossed);cue('tick',.65,crossed?.73:1.35);roomTone(crossed)
+   latched=crossed;changed(root,crossed);cue(crossed?'dim':'wake',.43,1,'switch');roomTone(crossed)
    const sign=crossed?1:-1
    punch($('.lampTag'),435)
    if(crossed)nodOff(70);else celebrate(50)

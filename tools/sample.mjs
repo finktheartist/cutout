@@ -1,15 +1,30 @@
 import {readFileSync} from 'node:fs'
-export function sample(file){
- const wav=readFileSync('sounds/'+file)
- if(wav.toString('ascii',8,12)!=='WAVE'||wav.readUInt16LE(20)!==1||
-    wav.readUInt16LE(22)!==1||wav.readUInt32LE(24)!==32000||wav.readUInt16LE(34)!==16)
-  throw Error('Expected 32 kHz mono PCM16 WAV for '+file)
- for(let i=12;i+8<=wav.length;){
-  const len=wav.readUInt32LE(i+4)
-  if(wav.toString('ascii',i,i+4)==='data')return wav.subarray(i+8,i+8+len).toString('base64')
-  i+=8+len+(len%2)
+import {execFileSync} from 'node:child_process'
+import {createHash} from 'node:crypto'
+import {specs} from './spec.mjs'
+import {read,put} from './files.mjs'
+
+// The mixes stay inside the finished controls. A fresh remix starts from
+// the original sources. Routine code builds reuse the verified embedded audio.
+export function soundtrack(){
+ const cues={}
+ if(process.argv.includes('--remix')){
+  Object.assign(cues,JSON.parse(execFileSync(process.env.PYTHON||'python3',['tools/remix.py'],{maxBuffer:4e6})))
+ }else{
+  for(const {id} of specs){
+   const found=read(id+'/'+id+'.js').match(/^const samples=(.*)$/m)
+   if(!found)throw Error('Missing cue data for '+id+'. Rebuild with --remix.')
+   Object.assign(cues,JSON.parse(found[1]))
+  }
  }
- throw Error('Missing PCM data for '+file)
+ const hashes={}
+ for(const key of Object.keys(cues).sort()){
+  hashes[key]=createHash('sha256').update(Buffer.from(cues[key],'base64')).digest('hex')
+ }
+ const manifest=JSON.stringify(hashes,null,2)+'\n'
+ if(process.argv.includes('--remix'))put('tools/audio.json',manifest)
+ else if(read('tools/audio.json')!==manifest)throw Error('Sound data changed. Rebuild with --remix.')
+ return cues
 }
 
 // Queue auditions use bars 0, 1 and 2. Keep those PCM samples verbatim.

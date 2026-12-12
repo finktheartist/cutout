@@ -16,7 +16,7 @@ The red strip in [the first six controls](../src/elements.js) follows one fold a
 
 ## Put the sound on the gesture
 
-[The cue generator](../tools/synthesize.py) builds a beat and short sounds from oscillators and seeded noise. The record deck synthesizes its own layers and [reads the buffers](../src/platter.js) in either direction. The live controls require no sound service. The microphone records a local preview only.
+[The cue generator](../tools/synthesize.py) builds a beat and short sounds from oscillators and seeded noise. The record deck synthesizes its own layers and [reads the buffers](../src/platter.js) in either direction. The [remix](../tools/remix.py) layers the recordings from [ElevenLabs](https://elevenlabs.io/) over the synths. In the queue the claw lifts, clicks into a slot and drops with a kick. The rating uses one pitched hit per star. The live controls make no audio service requests. The microphone records a local preview only.
 
 ## Pack one file
 

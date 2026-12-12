@@ -9,6 +9,10 @@ description: Add a Cutout custom element to a page or design a new paper-cut con
 
 Check the registry for a control that already does the job. Copy its single script into the app or run `npx shadcn add finktheartist/cutout/save`, substituting the registry slug for save. Load the file once as a classic script. Put the matching element in a responsive container. Listen for `change` on the host and read `event.detail.value`. Wrap browser-only code in a client boundary if your framework renders on the server.
 
+## Sound
+
+[SFX by elevenlabs.io](https://elevenlabs.io/). Credit the source in the UI and in exported videos. Pair a short physical sound with a musical hit, mark the exact moment the action commits and use a related reverse sound when it is undone. Give repeated moves one voice group so they interrupt cleanly. Keep recording starts silent. Test sound off as well as on. See the [sound and license notes](../../README.md#license).
+
 ## Draw a new one
 
 Open [starter.html](starter.html) and [core.js](core.js). The starter contains one real button, one accessible name and two visual states. The shared helper registers fonts once and publishes a value. Keep the host's focus target still when the artwork moves.

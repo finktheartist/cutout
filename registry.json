@@ -7,7 +7,7 @@
       "name": "assignee",
       "type": "registry:file",
       "title": "Cast Call",
-      "description": "Slide down the list to choose a host. The card lifts, each candidate puts on a mask, then the selected portrait flies into the byline.",
+      "description": "Click a name or drag to choose a host. The card lifts, each candidate puts on a mask, then the matching portrait slides into place within the header.",
       "author": "Justin Finkelman <https://github.com/finktheartist>",
       "categories": [
         "assignee",
@@ -20,13 +20,13 @@
           "target": "~/public/cutout/assignee.js"
         }
       ],
-      "docs": "Load /cutout/assignee.js as a classic script. Insert <cutout-assignee></cutout-assignee> and listen for change. Read event.detail.value. Three fixed sample people."
+      "docs": "Load /cutout/assignee.js as a classic script. Insert <cutout-assignee></cutout-assignee> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. Three fixed sample people."
     },
     {
       "name": "password",
       "type": "registry:file",
       "title": "No Peeking",
-      "description": "Pull the star across the eyes to reveal the demo password. One wipe exchanges two prints as the password becomes readable.",
+      "description": "Type a sample password and slide the star to reveal it. One wipe exchanges two prints as the password becomes readable.",
       "author": "Justin Finkelman <https://github.com/finktheartist>",
       "categories": [
         "password",
@@ -39,7 +39,7 @@
           "target": "~/public/cutout/password.js"
         }
       ],
-      "docs": "Load /cutout/password.js as a classic script. Insert <cutout-password></cutout-password> and listen for change. Read event.detail.value. Read-only demonstration. Never use the example as a credential."
+      "docs": "Load /cutout/password.js as a classic script. Insert <cutout-password></cutout-password> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. Use sample text only. The value is the visibility flag. The control never emits the password in change events."
     },
     {
       "name": "save",
@@ -58,7 +58,7 @@
           "target": "~/public/cutout/save.js"
         }
       ],
-      "docs": "Load /cutout/save.js as a classic script. Insert <cutout-save></cutout-save> and listen for change. Read event.detail.value. The host app handles saving."
+      "docs": "Load /cutout/save.js as a classic script. Insert <cutout-save></cutout-save> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. The host app handles saving."
     },
     {
       "name": "scratch",
@@ -77,7 +77,7 @@
           "target": "~/public/cutout/scratch.js"
         }
       ],
-      "docs": "Load /cutout/scratch.js as a classic script. Insert <cutout-scratch></cutout-scratch> and listen for change. Read event.detail.value. AudioWorklet needs HTTPS or localhost. The value is a mix number from 1 to 5."
+      "docs": "Load /cutout/scratch.js as a classic script. Insert <cutout-scratch></cutout-scratch> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. AudioWorklet needs HTTPS or localhost. The value is a mix number from 1 to 5."
     },
     {
       "name": "mute",
@@ -96,7 +96,7 @@
           "target": "~/public/cutout/mute.js"
         }
       ],
-      "docs": "Load /cutout/mute.js as a classic script. Insert <cutout-mute></cutout-mute> and listen for change. Read event.detail.value. True means alerts are on. This switch only plays a test sound."
+      "docs": "Load /cutout/mute.js as a classic script. Insert <cutout-mute></cutout-mute> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. True means alerts are on. This switch only plays a test sound."
     },
     {
       "name": "undo",
@@ -115,7 +115,7 @@
           "target": "~/public/cutout/undo.js"
         }
       ],
-      "docs": "Load /cutout/undo.js as a classic script. Insert <cutout-undo></cutout-undo> and listen for change. Read event.detail.value. True means shredded. The ticket is a sample track and no files are deleted."
+      "docs": "Load /cutout/undo.js as a classic script. Insert <cutout-undo></cutout-undo> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. True means shredded. The ticket is a sample track and no files are deleted."
     },
     {
       "name": "copy",
@@ -134,7 +134,7 @@
           "target": "~/public/cutout/copy.js"
         }
       ],
-      "docs": "Load /cutout/copy.js as a classic script. Insert <cutout-copy></cutout-copy> and listen for change. Read event.detail.value. Copies an example.org link. A selectable fallback appears when access is denied."
+      "docs": "Load /cutout/copy.js as a classic script. Insert <cutout-copy></cutout-copy> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. Copies an example.org link. A selectable fallback appears when access is denied."
     },
     {
       "name": "voice",
@@ -153,7 +153,7 @@
           "target": "~/public/cutout/voice.js"
         }
       ],
-      "docs": "Load /cutout/voice.js as a classic script. Insert <cutout-voice></cutout-voice> and listen for change. Read event.detail.value. Needs microphone permission on HTTPS or localhost. The value is a local audio Blob or null. Recordings stop after 60 seconds."
+      "docs": "Load /cutout/voice.js as a classic script. Insert <cutout-voice></cutout-voice> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. Needs microphone permission on HTTPS or localhost. The value is a local audio Blob or null. Recordings stop after 60 seconds."
     },
     {
       "name": "queue",
@@ -172,7 +172,7 @@
           "target": "~/public/cutout/queue.js"
         }
       ],
-      "docs": "Load /cutout/queue.js as a classic script. Insert <cutout-queue></cutout-queue> and listen for change. Read event.detail.value. Three sample tracks. The value lists their zero-based indices in playback order."
+      "docs": "Load /cutout/queue.js as a classic script. Insert <cutout-queue></cutout-queue> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. Three sample tracks. The value lists their zero-based indices in playback order."
     },
     {
       "name": "avatar",
@@ -191,7 +191,7 @@
           "target": "~/public/cutout/avatar.js"
         }
       ],
-      "docs": "Load /cutout/avatar.js as a classic script. Insert <cutout-avatar></cutout-avatar> and listen for change. Read event.detail.value. Zero-based carousel index, or null for a local photo. Exports a 512 × 512 PNG."
+      "docs": "Load /cutout/avatar.js as a classic script. Insert <cutout-avatar></cutout-avatar> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. Zero-based carousel index, or null for a local photo. Exports a 512 × 512 PNG."
     },
     {
       "name": "rating",
@@ -210,7 +210,7 @@
           "target": "~/public/cutout/rating.js"
         }
       ],
-      "docs": "Load /cutout/rating.js as a classic script. Insert <cutout-rating></cutout-rating> and listen for change. Read event.detail.value. Whole scores from 1 to 5."
+      "docs": "Load /cutout/rating.js as a classic script. Insert <cutout-rating></cutout-rating> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. Whole scores from 1 to 5."
     },
     {
       "name": "theme",
@@ -229,7 +229,7 @@
           "target": "~/public/cutout/theme.js"
         }
       ],
-      "docs": "Load /cutout/theme.js as a classic script. Insert <cutout-theme></cutout-theme> and listen for change. Read event.detail.value. True means night. Set the surrounding theme in your change listener."
+      "docs": "Load /cutout/theme.js as a classic script. Insert <cutout-theme></cutout-theme> and listen for change. Read event.detail.value. Credit SFX by elevenlabs.io. True means night. Set the surrounding theme in your change listener."
     }
   ]
 }

@@ -1,6 +1,6 @@
 # No Peeking
 
-Pull the star across the eyes to reveal the demo password. Click Show or press Space. Drag the star back to hide the text.
+Type a sample password and slide the star to reveal it. Click Show, press Space on the button or drag the star. Edit the text in either state.
 
 ## Run it
 
@@ -12,7 +12,7 @@ From the repository root, run `python3 -m http.server 8000` and open [the demo](
 npx shadcn add finktheartist/cutout/password
 ```
 
-Or copy [password.js](password.js) (875 KiB) into `public/cutout/`. Keep the [license](../LICENSE) and both [font notices](../fonts/) with your distribution.
+Or copy [password.js](password.js) (876 KiB) into `public/cutout/`. Credit [SFX by elevenlabs.io](https://elevenlabs.io/). Keep the [license](../LICENSE) and both [font notices](../fonts/) with your distribution.
 
 ```html
 <script src="/cutout/password.js"></script>
@@ -37,4 +37,4 @@ One wipe exchanges two prints as the password becomes readable.
 
 ## Limits
 
-Read-only demonstration. Never use the example as a credential.
+Use sample text only. The value is the visibility flag. The control never emits the password in change events.

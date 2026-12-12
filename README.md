@@ -10,8 +10,8 @@ Each control is one plain JavaScript file. Its artwork, fonts, audio and license
 
 | Control | Element | Gesture |
 | --- | --- | --- |
-| [01 Cast Call](assignee/) | `<cutout-assignee>` | Slide down the list to choose a host. |
-| [02 No Peeking](password/) | `<cutout-password>` | Pull the star across the eyes to reveal the demo password. |
+| [01 Cast Call](assignee/) | `<cutout-assignee>` | Click a name or drag to choose a host. |
+| [02 No Peeking](password/) | `<cutout-password>` | Type a sample password and slide the star to reveal it. |
 | [03 Save for Later](save/) | `<cutout-save>` | Pull the bookmark to save the record sleeve. |
 | [04 Night Circuit](scratch/) | `<cutout-scratch>` | Play the beat and scratch the vinyl in either direction. |
 | [05 Sound Check](mute/) | `<cutout-mute>` | Slide the switch to ring the bell. |
@@ -43,11 +43,12 @@ Every demo also works on its own. Try [Paper Jam](http://localhost:8000/undo/) o
 npx shadcn add finktheartist/cutout/undo
 ```
 
-Replace `undo` with any directory name in the table. Or copy [undo.js](undo/undo.js) to `public/cutout/`. Your page needs only the script and the element.
+Replace `undo` with any directory name in the table. Or copy [undo.js](undo/undo.js) to `public/cutout/`. Your page needs the script and the element. Include the sound credit shown below.
 
 ```html
 <script src="/cutout/undo.js"></script>
 <cutout-undo></cutout-undo>
+<a href="https://elevenlabs.io/">SFX by elevenlabs.io</a>
 <script>
   document.querySelector('cutout-undo').addEventListener('change', event => {
     console.log(event.detail.value ? 'Shredded' : 'Restored')
@@ -79,15 +80,17 @@ npm install --no-save --package-lock=false playwright-core
 node tools/test.mjs http://localhost:8000/gallery/
 ```
 
-To build the original two-sided player, run `node build.mjs`, then `node tools/check.mjs`. Open [the player](http://localhost:8000/dist/) on the same server. The standalone scripts and the player use the same source drawings. To rebuild the sound kit, run `python3 tools/synthesize.py` with NumPy, SciPy and SoundFile installed.
+To build the original two-sided player, run `node build.mjs`, then `node tools/check.mjs`. Open [the player](http://localhost:8000/dist/) on the same server. The standalone scripts and the player use the same source drawings. Ordinary builds verify and reuse the mixes embedded in the components. To remix from the source recordings, install NumPy, SciPy and SoundFile for Python 3 and run `node tools/build.mjs --remix`, then rebuild the docs and player. The remix fetches five public recordings into a local cache on first use. Set `CUTOUT_SOURCES` for an existing cache and `PYTHON` for a virtual environment. The original synthesized beat and alternate effects in `sounds/` can be rebuilt with `python3 tools/synthesize.py`.
 
 ## Limits
 
-- These are interactive examples. The people, tracks, password and link are fixtures. Supply your own persistence and form integration. Never use the demo password for an account.
+- These are interactive examples. The people, tracks and link are fixtures. The editable password demo starts empty. Supply your own persistence and form integration. Type a made-up password only. The visibility toggle emits a boolean.
 - Microphone access, clipboard writes and the audio worklet work best on HTTPS or localhost. The voice control asks permission and stops at one minute. Recordings and photos stay on the device.
 - Each script embeds its own assets. The largest is roughly 4.9 MiB. Load only the controls you need. A strict content security policy must allow the embedded media and the deck's blob worklet.
 - The automated suite uses Chromium with simulated touch and microphone input. Physical phones, other engines and screen readers need separate testing.
 
 ## License
 
-Made by Justin Finkelman with AI-assisted illustrations and synthesized sound. The code, original art and sound are [MIT licensed](LICENSE). [Anton](fonts/anton-OFL.txt) and [Archivo Black](fonts/archivoblack-OFL.txt) retain their SIL Open Font Licenses.
+Made by Justin Finkelman with AI-assisted illustrations. The code, original artwork and original synthesis are [MIT licensed](LICENSE). [Anton](fonts/anton-OFL.txt) and [Archivo Black](fonts/archivoblack-OFL.txt) retain their SIL Open Font Licenses.
+
+[SFX by elevenlabs.io](https://elevenlabs.io/). The interactive controls combine original synthesis with edited [DJ Scratch](https://elevenlabs.io/sound-effects/dj-scratch) and [Paper Clip](https://elevenlabs.io/sound-effects/paper-clip) recordings. The ElevenLabs material is excluded from the MIT grant. Keep the credit with your UI or film and use these sounds only as part of a finished work. See the [ElevenLabs terms, Exhibit 4](https://elevenlabs.io/creative-terms).

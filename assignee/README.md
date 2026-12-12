@@ -1,6 +1,6 @@
 # Cast Call
 
-Slide down the list to choose a host. Press the name, browse with the arrow keys and press Enter. Escape closes the list.
+Click a name or drag to choose a host. Click the header to open the list. Click a row or its portrait, or drag from the header and release. Arrow keys preview candidates, Enter selects and Escape closes.
 
 ## Run it
 
@@ -12,7 +12,7 @@ From the repository root, run `python3 -m http.server 8000` and open [the demo](
 npx shadcn add finktheartist/cutout/assignee
 ```
 
-Or copy [assignee.js](assignee.js) (885 KiB) into `public/cutout/`. Keep the [license](../LICENSE) and both [font notices](../fonts/) with your distribution.
+Or copy [assignee.js](assignee.js) (885 KiB) into `public/cutout/`. Credit [SFX by elevenlabs.io](https://elevenlabs.io/). Keep the [license](../LICENSE) and both [font notices](../fonts/) with your distribution.
 
 ```html
 <script src="/cutout/assignee.js"></script>
@@ -33,7 +33,7 @@ The host emits a bubbling `change` event. It has no custom configuration attribu
 
 ## What happens
 
-The card lifts, each candidate puts on a mask, then the selected portrait flies into the byline.
+The card lifts, each candidate puts on a mask, then the matching portrait slides into place within the header.
 
 ## Limits
 

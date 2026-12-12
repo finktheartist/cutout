@@ -12,7 +12,7 @@ From the repository root, run `python3 -m http.server 8000` and open [the demo](
 npx shadcn add finktheartist/cutout/undo
 ```
 
-Or copy [undo.js](undo.js) (1070 KiB) into `public/cutout/`. Keep the [license](../LICENSE) and both [font notices](../fonts/) with your distribution.
+Or copy [undo.js](undo.js) (1064 KiB) into `public/cutout/`. Credit [SFX by elevenlabs.io](https://elevenlabs.io/). Keep the [license](../LICENSE) and both [font notices](../fonts/) with your distribution.
 
 ```html
 <script src="/cutout/undo.js"></script>

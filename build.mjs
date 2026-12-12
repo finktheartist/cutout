@@ -1,4 +1,4 @@
-import {sample} from './tools/sample.mjs'
+import {soundtrack} from './tools/sample.mjs'
 import {mkdirSync,readFileSync,writeFileSync,copyFileSync,readdirSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {resolve} from 'node:path'
@@ -9,8 +9,7 @@ const source=name=>readFileSync('src/'+name,'utf8')
 const put=(file,body)=>writeFileSync(out+'/'+file,body)
 const copy=file=>copyFileSync(file,out+'/'+file.split('/').pop())
 const embed=(file,type)=>'data:'+type+';base64,'+readFileSync(file).toString('base64')
-const sampleFiles=readdirSync('sounds').filter(f=>f.endsWith('.wav')&&f!=='beat.wav').sort()
-const samples=Object.fromEntries(sampleFiles.map(f=>[f.slice(0,-4),sample(f)]))
+const samples=soundtrack()
 const cues=source('cues.js').replace('/* KIT */',()=>JSON.stringify(samples))
 const more=source('more.js').replace('/* UNDO */',()=>source('undo.js'))
  .replace('/* AUDIO_ENGINE */',()=>source('platter.js')+'\n'+source('sound.js'))
@@ -23,8 +22,8 @@ for(const [token,filename] of Object.entries({
  MASKED_DJ:'mask-dj',MASKED_CREW:'mask-crew',MASKED_LOUD:'mask-loud'
 }))elements=elements.replace(token,embed('assets/'+filename+'.webp','image/webp'))
 put('elements.js',elements)
-put('cues.js',cues)
-for(const name of ['index.html','style.css','common.js','lettering.js','motion.js','masks.js','actions.js','fox.js','studio.js'])copy('src/'+name)
+put('common.js',cues+'\n'+source('common.js'))
+for(const name of ['index.html','style.css','lettering.js','motion.js','masks.js','actions.js','fox.js','studio.js'])copy('src/'+name)
 for(const name of ['voices','objects','masks','fox-mask'])copy('assets/'+name+'.webp')
 for(const file of readdirSync('fonts'))copy('fonts/'+file)
 copy('sounds/beat.wav')
