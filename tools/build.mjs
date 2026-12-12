@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs'
 import {Script} from 'node:vm'
 import {specs} from './spec.mjs'
 import {put,read} from './files.mjs'
-import {sample} from './sample.mjs'
+import {sample,queueBeat} from './sample.mjs'
 const src=name=>read('src/'+name+'.js')
 const inline=(file,mime)=>'data:'+mime+';base64,'+readFileSync(file).toString('base64')
 // The original player and the individual scripts use the same source.
@@ -74,7 +74,7 @@ function mount(stage){
 for(const item of specs){
  const {id,tag,scene,assets,sounds}=item
  const images=Object.fromEntries(assets.map(key=>[key,inline('assets/'+key+'.webp','image/webp')]))
- if(id==='queue')images.beat=inline('sounds/beat.wav','audio/wav')
+ if(id==='queue')images.beat=queueBeat()
  const kit=Object.fromEntries(sounds.map(name=>[name,sample(name+'.wav')]))
  const code=[
   '// Cutout · '+item.name+' · MIT · github.com/finktheartist/cutout',
@@ -89,6 +89,7 @@ for(const item of specs){
   (scene?src('common').replace("'+sheet+'.webp","'+images[sheet]+'"):part(src('common'),'const K=','function sprite')+"const reduce=matchMedia('(prefers-reduced-motion:reduce)')"),
   src('lettering'),scene?sideB(item):sideA(id), '})();\n'
  ].join('\n')
+ if(Buffer.byteLength(code)>=5*1024*1024)throw Error(id+' exceeds the shadcn registry file limit')
  new Script(code,{filename:id+'.js'})
  put(id+'/'+id+'.js',code)
 }

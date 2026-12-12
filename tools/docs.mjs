@@ -1,6 +1,7 @@
 import {specs} from './spec.mjs'
 import {read,put} from './files.mjs'
 const repo='https://github.com/finktheartist/cutout'
+const site='https://cutout-ui.vercel.app/'
 const summary='Twelve web controls from a pirate radio station. One plain JavaScript file per control, with its own drawings, fonts and sound.'
 const items=[],cards=[],toc=[],scripts=[]
 const html=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -50,8 +51,8 @@ ${script}\n${foot}`)
  items.push({name:id,type:'registry:file',title:name,description:hint+' '+motion,author:'Justin Finkelman <https://github.com/finktheartist>',categories:[id,'animation'],files:[{path:file,type:'registry:file',target:'~/public/cutout/'+id+'.js'}],docs})
  toc.push('- ['+name+']('+repo+'/tree/main/'+id+') — '+hint+' '+docs)
 }
-put('registry.json',JSON.stringify({$schema:'https://ui.shadcn.com/schema/registry.json',name:'cutout',homepage:repo,items},null,2)+'\n')
-put('llms.txt',md('# Cutout','','> '+summary,'','Source and license: '+repo,'','## Controls','',
+put('registry.json',JSON.stringify({$schema:'https://ui.shadcn.com/schema/registry.json',name:'cutout',homepage:site,items},null,2)+'\n')
+put('llms.txt',md('# Cutout','','> '+summary,'','Live gallery: '+site,'Source and license: '+repo,'','## Controls','',
  'Run npx shadcn add finktheartist/cutout/<slug> using the directory name as slug. Each file registers a custom element with an open shadow root. Preserve the font licenses. For more controls read '+repo+'/blob/main/skills/cutout/SKILL.md.','',...toc))
 put('index.html','<!doctype html><html lang="en"><meta charset="utf-8"><title>Cutout</title><meta http-equiv="refresh" content="0;url=gallery/"><a href="gallery/">Open Cutout</a></html>\n')
 put('gallery/index.html',head('Cutout · Dead Air FM')+`

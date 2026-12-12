@@ -29,7 +29,7 @@ Heavy black ink, off-white paper, red folds and gold stars. Each masked expressi
 
 ## Try them
 
-Open the [gallery](gallery/) in a local server. Run this from the repository root and visit [localhost:8000](http://localhost:8000/).
+Open the [live gallery](https://cutout-ui.vercel.app/). To run it locally, use the repository root and visit [localhost:8000](http://localhost:8000/).
 
 ```sh
 python3 -m http.server 8000
@@ -85,7 +85,7 @@ To build the original two-sided player, run `node build.mjs`, then `node tools/c
 
 - These are interactive examples. The people, tracks, password and link are fixtures. Supply your own persistence and form integration. Never use the demo password for an account.
 - Microphone access, clipboard writes and the audio worklet work best on HTTPS or localhost. The voice control asks permission and stops at one minute. Recordings and photos stay on the device.
-- Each script embeds its own assets. The largest is roughly 5.6 MiB. Load only the controls you need. A strict content security policy must allow the embedded media and the deck's blob worklet.
+- Each script embeds its own assets. The largest is roughly 4.9 MiB. Load only the controls you need. A strict content security policy must allow the embedded media and the deck's blob worklet.
 - The automated suite uses Chromium with simulated touch and microphone input. Physical phones, other engines and screen readers need separate testing.
 
 ## License
