@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutout • A + B</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="data:,">
+<main>
+<header><div class="type"><b id="id">07</b><h1>Carbon Copy</h1></div><button id="sound" aria-label="Interaction sounds" aria-pressed="true">SFX ON</button></header>
+<div class="well"><div id="sideA" hidden>
+<cutout-assignee data-print></cutout-assignee><cutout-password data-print></cutout-password><cutout-save data-print></cutout-save><cutout-scratch data-print></cutout-scratch><cutout-mute data-print></cutout-mute><cutout-undo data-print></cutout-undo>
+</div><section aria-labelledby="id"></section></div>
+<div class="info"><p id="hint"></p><div class="logo">CUT<i>OUT</i></div></div>
+<div class="sides" role="group" aria-label="Choose a side"><button>Side A <span>01–06</span></button><button>Side B <span>07–12</span></button></div>
+<nav aria-label="Controls"></nav>
+<footer><span>Dead Air FM &nbsp; / &nbsp; Cutout</span><a href="https://github.com/finktheartist/cutout" target="_blank" rel="noopener">Source on GitHub</a></footer>
+</main>
+<script src="elements.js"></script>
+<script src="cues.js"></script>
+<script src="common.js"></script>
+<script src="lettering.js"></script>
+<script src="motion.js"></script>
+<script src="masks.js"></script>
+<script src="actions.js"></script>
+<script src="fox.js"></script>
+<script src="studio.js"></script>
+<script>
+ const defs=[
+  ['Cast Call','Assignee','Slide down the cast to try each mask. Release to assign.'],
+  ['No Peeking','Password','Pull the star across her eyes to reveal the mask and demo password.'],
+  ['Save for Later','Bookmark','Pull the bookmark down to save and reveal the masked cover.'],
+  ['Night Circuit','Scratch','Press play. Scratch the vinyl in either direction or hold it still.'],
+  ['Sound Check','Mute','Slide right to ring the bell. Slide back to cut the sound.'],
+  ['Paper Jam','Undo','Press Shred. Turn the crank counterclockwise or tap Undo.'],
+  ['Carbon Copy','Copy','Pull down to reveal the masked copy and copy the link.',carbon],
+  ['Hot Mic','Voice','Hold the mic to record. Slide left to cancel. Release to listen.',mic],
+  ['Cut in Line','Queue','Drag a track and pause in the gap to hear two beats. Drop to reorder.',queue],
+  ['Close Up','Crop','Swipe or tap a side portrait to try its mask. Tap Set to save.',crop],
+  ['Star Power','Rate','Slide across the stars or tap one to rate the mix.',rating],
+  ['Night Shift','Theme','Pull the cord or tap the handle to switch themes.',night]
+ ]
+ const nav=document.querySelector('nav'),section=document.querySelector('section'),sound=document.querySelector('#sound')
+ const sideA=document.querySelector('#sideA'),widgets=[...sideA.children]
+ const switches=[...document.querySelectorAll('.sides button')],last=[0,6]
+ widgets.forEach(el=>{el.remove();printLabels(el.surface)})
+ switches.forEach((b,i)=>b.onclick=()=>show(last[i]))
+ const buttons=defs.map(([,label],i)=>{
+  const b=document.createElement('button')
+  b.innerHTML='<span>'+two(i+1)+'</span> '+label
+  b.onclick=()=>show(i)
+  return b
+ })
+ sound.onclick=()=>{
+  const quiet=document.documentElement.toggleAttribute('data-quiet')
+  sound.setAttribute('aria-pressed',!quiet)
+  sound.textContent=quiet?'SFX OFF':'SFX ON'
+  if(quiet){document.dispatchEvent(new Event('cutout-silence'));widgets[4].silence()}
+ }
+ let dispose,active=-1
+ function show(i){
+  if(i===active)return
+  const side=+(i>=6),dir=Math.sign(i-active)
+  const old=side&&active>=6?outgoing(section):null
+  dispose?.();dispose=null
+  document.dispatchEvent(new Event('cutout-silence'))
+  section.replaceChildren()
+  sideA.replaceChildren()
+  section.hidden=!side
+  sideA.hidden=!!side
+  if(active<0||side!==+(active>=6)){
+   nav.replaceChildren(...buttons.slice(side*6,side*6+6))
+   switches.forEach((b,j)=>b.setAttribute('aria-pressed',side===j))
+  }
+  last[side]=active=i
+  const [title,,hint,make]=defs[i]
+  headline(document.querySelector('h1'),title)
+  document.querySelector('#id').textContent=two(1+i)
+  document.title=title+' • Cutout / Side '+(side?'B':'A')
+  document.querySelector('#hint').textContent=hint
+  buttons.forEach((b,j)=>b.setAttribute('aria-current',i===j))
+  history.replaceState(null,'','#'+two(1+i))
+  if(side){
+   dispose=make(section)
+   exchange(section,old,dir,i-6)
+  }else{
+   sideA.append(widgets[i])
+   animate(widgets[i],[{transform:'translateX('+dir*55+'px) rotate('+dir*5+'deg)',opacity:0},{transform:'translateX(0) rotate(0)',opacity:1}],300)
+  }
+ }
+ const fromHash=()=>show(/^(0?[1-9]|1[012])$/.test(location.hash.slice(1))?+location.hash.slice(1)-1:11)
+ window.addEventListener('hashchange',fromHash);fromHash()
+</script>
+</html>
